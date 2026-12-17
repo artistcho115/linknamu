@@ -2,7 +2,6 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import DarkModeToggle from "@/components/DarkModeToggle";
 import NoticeBoard from "@/components/NoticeBoard";
-import { notices } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "공지사항 · 링크나무",
@@ -23,10 +22,11 @@ export default function NoticePage() {
           <DarkModeToggle />
         </div>
 
-        {/* 메인 페이지와 같은 유리 질감 카드 안에 공지사항 게시판 */}
+        {/* 메인 페이지와 같은 유리 질감 카드 안에 공지사항 게시판
+            — 목록/검색/등록은 MongoDB(/api/notices)에서 가져온다 */}
         <div className="rounded-3xl border border-white/60 bg-white/60 px-6 py-8 shadow-xl backdrop-blur-2xl dark:border-white/10 dark:bg-white/[0.06]">
           <h1 className="mb-4 text-xl font-bold text-zinc-900 dark:text-zinc-100">공지사항</h1>
-          <NoticeBoard notices={notices} />
+          <NoticeBoard />
         </div>
       </div>
     </main>

@@ -26,39 +26,13 @@ export const links: LinkItem[] = [
   { id: "instagram", title: "Instagram", url: "/notice", emoji: "📸", description: "공지사항 게시판" },
 ];
 
+// 공지사항 데이터 형태 — 실제 데이터는 MongoDB "notices" 컬렉션에 보관된다
+// (조회/검색/등록: src/app/api/notices/route.ts, 조회수 집계: src/app/api/notices/[id]/view/route.ts)
 export interface Notice {
   id: string;
   title: string;
   author: string;
-  date: string; // 표시용 문자열 ("2026. 12. 17")
+  date: string; // ISO 문자열 — 클라이언트에서 "2026. 12. 17" 형태로 표시
   views: number;
   body: string;
 }
-
-// 공지사항 게시판 샘플 데이터 — 제목을 누르면 body(본문)가 펼쳐진다
-export const notices: Notice[] = [
-  {
-    id: "hello",
-    title: "링크나무 공지사항이 추가되었습니다",
-    author: "백기사",
-    date: "2026. 12. 17",
-    views: 128,
-    body: "이제 이 페이지에서 공지사항을 확인할 수 있어요. 제목을 누르면 내용이 펼쳐지고, 같은 제목을 다시 누르면 접힙니다.",
-  },
-  {
-    id: "renewal",
-    title: "프로필과 디자인이 리뉴얼되었어요",
-    author: "백기사",
-    date: "2026. 12. 16",
-    views: 86,
-    body: "따뜻한 톤의 그라데이션 배경과 유리 질감 카드, Pretendard 폰트로 새로 단장했습니다. 호버 효과는 절제된 정도로만 다듬었어요.",
-  },
-  {
-    id: "avatar",
-    title: "프로필 사진이 교체되었습니다",
-    author: "백기사",
-    date: "2026. 12. 15",
-    views: 54,
-    body: "원형 프로필 사진이 whiteknight.png로 새로 교체되었습니다. 은은한 그림자로 입체감도 더했어요.",
-  },
-];
