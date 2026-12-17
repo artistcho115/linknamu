@@ -14,7 +14,7 @@ export interface LinkItem {
 
 // 와이어프레임의 personas를 그대로 반영한 기본 데이터
 export const profile: Profile = {
-  name: "김클로",
+  name: "백기사",
   bio: "클라우드 바이브",
 };
 
