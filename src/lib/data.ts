@@ -16,6 +16,7 @@ export interface LinkItem {
 export const profile: Profile = {
   name: "백기사",
   bio: "클라우드 바이브",
+  avatarUrl: "/whiteknight.png",
 };
 
 export const links: LinkItem[] = [
