@@ -21,11 +21,14 @@ export default function LinkCard({ link }: { link: LinkItem }) {
     navigator.sendBeacon(`/api/click/${link.id}`);
   };
 
+  // 내부 링크(예: /notice 게시판)는 같은 탭에서, 외부 링크는 새 탭에서 열린다
+  const isInternal = link.url.startsWith("/");
+
   return (
     <a
       href={link.url}
-      target="_blank"
-      rel="noopener noreferrer"
+      target={isInternal ? undefined : "_blank"}
+      rel={isInternal ? undefined : "noopener noreferrer"}
       onClick={trackClick}
       className="group flex items-center justify-between gap-3 rounded-2xl border border-white/50 bg-white/40 px-4 py-3 shadow-sm backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-white/70 hover:bg-white/60 hover:shadow-md dark:border-white/10 dark:bg-white/[0.07] dark:hover:border-white/20 dark:hover:bg-white/[0.14]"
     >
@@ -47,7 +50,7 @@ export default function LinkCard({ link }: { link: LinkItem }) {
             클릭 {clicks}
           </span>
         )}
-        <span aria-hidden>↗</span>
+        {!isInternal && <span aria-hidden>↗</span>}
       </span>
     </a>
   );
