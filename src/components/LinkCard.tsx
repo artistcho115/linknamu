@@ -27,7 +27,7 @@ export default function LinkCard({ link }: { link: LinkItem }) {
       target="_blank"
       rel="noopener noreferrer"
       onClick={trackClick}
-      className="group flex items-center justify-between gap-3 rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-3 transition hover:border-zinc-300 hover:bg-white hover:shadow-sm dark:border-zinc-800 dark:bg-zinc-800/50 dark:hover:bg-zinc-800"
+      className="group flex items-center justify-between gap-3 rounded-2xl border border-white/50 bg-white/40 px-4 py-3 shadow-sm backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-white/70 hover:bg-white/60 hover:shadow-md dark:border-white/10 dark:bg-white/[0.07] dark:hover:border-white/20 dark:hover:bg-white/[0.14]"
     >
       <span className="flex items-center gap-3">
         <span aria-hidden className="text-lg">
@@ -43,7 +43,7 @@ export default function LinkCard({ link }: { link: LinkItem }) {
 
       <span className="flex items-center gap-2 text-sm text-zinc-400 dark:text-zinc-500">
         {clicks !== null && (
-          <span className="rounded-full bg-zinc-200/70 px-2 py-0.5 text-xs text-zinc-600 dark:bg-zinc-700 dark:text-zinc-300">
+          <span className="rounded-full bg-white/50 px-2 py-0.5 text-xs text-zinc-600 dark:bg-white/10 dark:text-zinc-300">
             클릭 {clicks}
           </span>
         )}

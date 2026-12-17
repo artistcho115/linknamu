@@ -12,6 +12,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="ko" suppressHydrationWarning>
       <head>
+        {/* 둥근 한글 산세리프인 Pretendard 변수 폰트 (dynamic-subset: 한글은 필요한 서브셋만 로딩) */}
+        <link
+          rel="stylesheet"
+          href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+        />
         {/* 페인트 전에 테마 클래스를 적용해 다크모드 깜빡임(FOUC)을 방지한다 */}
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>

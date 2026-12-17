@@ -22,7 +22,7 @@ export default function DarkModeToggle() {
       type="button"
       onClick={toggle}
       aria-label={isDark ? "라이트 모드로 전환" : "다크 모드로 전환"}
-      className="rounded-full border border-zinc-300 bg-white px-3 py-1.5 text-sm shadow-sm transition hover:shadow dark:border-zinc-700 dark:bg-zinc-900"
+      className="rounded-full border border-white/60 bg-white/50 px-3 py-1.5 text-sm shadow-sm backdrop-blur-md transition hover:bg-white/70 hover:shadow dark:border-white/10 dark:bg-white/[0.07] dark:hover:bg-white/[0.12]"
     >
       <span aria-hidden>{isDark ? "🌙" : "☀️"}</span>
     </button>
